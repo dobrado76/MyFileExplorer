@@ -6,14 +6,14 @@ Rebuild with `npm run docs:support`.
 | | |
 | --- | --- |
 | **Application** | MyFileExplorer |
-| **Package version** | 0.22.0 |
+| **Package version** | 0.22.1 |
 | **Repository** | https://github.com/dobrado76/MyFileExplorer |
 | **Issues** | https://github.com/dobrado76/MyFileExplorer/issues |
 | **Releases** | https://github.com/dobrado76/MyFileExplorer/releases/latest |
 | **License** | GPL-3.0 — https://github.com/dobrado76/MyFileExplorer/blob/main/LICENSE |
 
 Links in this file jump to another section of this file. A link that leaves the project is a full https URL.
-A **Version:** 0.21.0 line inside a section is when that page was last stamped, not the running build. The running build is Settings → About. This package is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+A **Version:** 0.21.0 line inside a section is when that page was last stamped, not the running build. The running build is Settings → About. This package is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 If the overview (README, advantages, business note, product spec) disagrees with the reference, FAQ, configuration, troubleshooting, or that topic's feature guide, follow the feature guide and the reference.
 
 ## Contents
@@ -1286,7 +1286,7 @@ The NTFS change journal used to notice creates and deletes for the search index.
 <a id="src-docs-faq-md--82-thumbnails-flash-or-the-ui-stalls-while-scrolling"></a>
 ### 82. Thumbnails flash or the UI stalls while scrolling.
 
-Thumbnail work is queued so it should not freeze preview. A fix for scroll flashing in large thumbnail folders shipped in 0.21.0. Update if you still see the old flash, and include the folder size in a report.
+Thumbnails already on screen stay there. Scrolling does not drop them and load them again. The next several rows start loading before they reach the viewport. New thumbnails are queued so preview keeps working. A picture that has not been opened yet can still appear a moment after it scrolls in.
 
 <a id="src-docs-faq-md--83-should-i-turn-off-hardware-acceleration"></a>
 ### 83. Should I turn off hardware acceleration?
@@ -1402,7 +1402,7 @@ Optional FTP/SFTP, Git, scripts, media metadata, user metadata, slideshow, OS pr
 <a id="src-docs-preview-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-preview-md--preview-metadata"></a>
@@ -1505,6 +1505,8 @@ Details strip layout: Name (+ Dimensions when present), then a responsive pair �
 
 <a id="src-docs-preview-md--images"></a>
 ## Images
+
+**Folder thumbnails:** In icon and thumbnail view, a picture that is already showing stays on screen while you scroll. It is not cleared and fetched again. The next several rows start loading before they reach the viewport. A picture you have not opened yet can still appear a moment after it scrolls in. Thumbnail work is queued so it does not freeze preview.
 
 **Display:** image via protocol URL (respect EXIF orientation when feasible). Uses as much vertical space as possible above the details strip (`object-fit: contain`). `.tif` / `.tiff` / `.tga` / `.hdr` (Radiance RGBE) are rasterized to cached WebP (Chromium cannot paint those formats); thumbs and slideshow use the same path. HDR is Reinhard-tonemapped for display (not a linear light viewer).
 
@@ -1862,7 +1864,7 @@ Header-only parse (8-byte length + JSON); **weights are never loaded**. No large
 <a id="src-docs-preview-extensions-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-preview-extensions-md--preview-pane-supported-extensions"></a>
@@ -2280,7 +2282,7 @@ Use **Open with default app** (or the system help viewer for oversized CHMs) whe
 <a id="src-docs-search-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-search-md--search-indexing"></a>
@@ -2791,7 +2793,7 @@ flowchart TB
 <a id="src-docs-folder-statistics-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-folder-statistics-md--folder-statistics-space-usage"></a>
@@ -5893,7 +5895,7 @@ See [MEDIA_METADATA.md](#src-docs-media-metadata-md) — Ask AI. Four prompts pe
 <a id="src-docs-git-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-git-md--git-aware-browsing-d64"></a>
@@ -5981,7 +5983,7 @@ Built-in inline **text diff** pane, interactive rebase / Advanced rewrite, merge
 <a id="src-docs-virtual-folders-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-virtual-folders-md--virtual-folders-d67"></a>
@@ -6254,7 +6256,7 @@ Tagged GitHub Releases also publish `MfeVirtualFolderService-win-x64.zip` (self-
 <a id="src-docs-networks-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-networks-md--network-neighborhood-mapped-drives-d44-d3"></a>
@@ -6457,7 +6459,7 @@ Not exported: `window-state.json`, live `session.json` tabs (use a **named layou
 <a id="src-docs-remote-ftp-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-remote-ftp-md--remote-repositories-ftp-ftps-sftp"></a>
@@ -6649,7 +6651,7 @@ This is the same class as “zip as navigable folder”: a second location kind,
 <a id="src-docs-power-rename-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-power-rename-md--power-rename-d40"></a>
@@ -7015,7 +7017,7 @@ No dedicated `powerRename:*` IPC — rename stays on the shared filesystem API.
 <a id="src-docs-undelete-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-undelete-md--ntfs-undelete-d74"></a>
@@ -7122,7 +7124,7 @@ Shapes: [IPC_CONTRACT.md](https://github.com/dobrado76/MyFileExplorer/blob/main/
 <a id="src-docs-windows-shell-redirect-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-windows-shell-redirect-md--windows-shell-redirect-experimental"></a>
@@ -7232,7 +7234,7 @@ See also [INTEGRATION.md](#src-docs-integration-md) for `--open` / `--reveal` CL
 <a id="src-docs-linux-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-linux-md--linux-setup-for-myfileexplorer-experimental"></a>
@@ -7410,7 +7412,7 @@ Windows packaging remains `npm run dist` / `npm run build:win` on a Windows host
 <a id="src-docs-project-format-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-project-format-md--project-app-data-format"></a>
@@ -7648,7 +7650,7 @@ When persisted shapes change: add idempotent `scripts/migrate-*.ts` (or in-app v
 <a id="src-docs-security-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-security-md--security"></a>
@@ -7730,7 +7732,7 @@ Prefer maintained native modules; audit on upgrade. Sharp and better-sqlite3 (or
 <a id="src-docs-integration-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-integration-md--integrating-with-myfileexplorer"></a>
@@ -8418,7 +8420,7 @@ Hub for product and engineering docs. Product entry: [../README.md](#src-readme-
 <a id="src-docs-product-spec-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-product-spec-md--product-specification"></a>
@@ -8707,7 +8709,7 @@ The Settings dialog has a search box (filters as you type, no Search button) tha
 <a id="src-docs-advantages-md"></a>
 
 > **Version stamp:** A 0.21.0 line in this section is when the page was last stamped.
-> The repository package version is 0.22.0. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
+> The repository package version is 0.22.1. The newest changelog section is 0.22.0 (2026-10-23). There is no 0.21.1 or 0.21.2 section. Do not invent one.
 > The running build is Settings → About. Do not quote 0.21.0 as the user's version.
 
 <a id="src-docs-advantages-md--advantages-over-classic-windows-file-explorer"></a>

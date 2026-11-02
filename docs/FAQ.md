@@ -358,7 +358,7 @@ The NTFS change journal used to notice creates and deletes for the search index.
 
 ### 82. Thumbnails flash or the UI stalls while scrolling.
 
-Thumbnail work is queued so it should not freeze preview. A fix for scroll flashing in large thumbnail folders shipped in 0.21.0. Update if you still see the old flash, and include the folder size in a report.
+Thumbnails already on screen stay there. Scrolling does not drop them and load them again. The next several rows start loading before they reach the viewport. New thumbnails are queued so preview keeps working. A picture that has not been opened yet can still appear a moment after it scrolls in.
 
 ### 83. Should I turn off hardware acceleration?
 
