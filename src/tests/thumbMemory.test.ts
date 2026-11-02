@@ -3,6 +3,7 @@ import {
   getThumbMemory,
   invalidateThumbMemory,
   invalidateThumbMemoryMany,
+  rememberThumb,
   setThumbMemory,
   thumbMemoryKey,
   thumbPathKey
@@ -25,5 +26,16 @@ describe('invalidateThumbMemory', () => {
     expect(getThumbMemory(b)?.url).toBe('media://b')
     invalidateThumbMemoryMany(['F:\\Movies\\B'])
     expect(getThumbMemory(b)).toBeUndefined()
+  })
+})
+
+describe('rememberThumb', () => {
+  it('keeps the first result so a second ask does not fetch again', async () => {
+    const key = thumbMemoryKey('F:\\Movies\\C', 1, 64, 0, 0)
+    const first = await rememberThumb(key, { url: 'media://c' })
+    const second = await rememberThumb(key, { url: 'media://c-other' })
+    expect(first.url).toBe(second.url)
+    expect(getThumbMemory(key)?.url).toBe(first.url)
+    invalidateThumbMemory('F:\\Movies\\C')
   })
 })

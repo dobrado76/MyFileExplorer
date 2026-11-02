@@ -141,7 +141,7 @@ function FileItemHighlight({
   return <>{children(h)}</>
 }
 
-/** Stable when only `selected` changes — avoids remounting the virtualizer parent. */
+/** Stable when only `selected` or scroll offset changes — either one re-renders every visible thumb. */
 function tabUiSig(tab: ReturnType<typeof useAppStore.getState>['tabs'][number] | undefined): string {
   if (!tab) return ''
   return [
@@ -149,7 +149,6 @@ function tabUiSig(tab: ReturnType<typeof useAppStore.getState>['tabs'][number] |
     tab.viewMode,
     tab.sort.key,
     tab.sort.dir,
-    String(tab.scrollOffset),
     tab.rootPath ?? '',
     tab.search.active ? '1' : '0',
     tab.search.query,
@@ -1282,9 +1281,9 @@ export function FileView({ tabId: tabIdProp }: FileViewProps = {} as FileViewPro
     count: rowCount,
     getScrollElement: () => scrollEl,
     estimateSize: () => rowHeight,
-    // Extra rows keep thumbs mounted (and requests warming) while scrubbing;
-    // ThumbImage also gates fresh IPC with IntersectionObserver (~180px margin).
-    overscan: 5
+    // Rows above and below the viewport stay mounted so their thumbnails
+    // prefetch and so a wheel tick does not rebuild the visible cells.
+    overscan: 6
   })
 
   // TanStack Virtual caches row sizes and does not re-measure when
@@ -2682,7 +2681,12 @@ export function FileView({ tabId: tabIdProp }: FileViewProps = {} as FileViewPro
           }}
           data-bg="1"
         >
-          {virtualizer.getVirtualItems().map((vRow) => {
+          {/*
+            flatMap, not map-of-arrays. A nested array becomes an unkeyed
+            fragment, matched by row index. Scrolling one row off then remounts
+            every still-visible cell and reloads thumbnails that were already shown.
+          */}
+          {virtualizer.getVirtualItems().flatMap((vRow) => {
             if (spec) {
               const start = vRow.index * columns
               const rowEntries = entries.slice(start, start + columns)
@@ -2817,8 +2821,8 @@ export function FileView({ tabId: tabIdProp }: FileViewProps = {} as FileViewPro
             }
 
             const entry = entries[vRow.index]
-            if (!entry) return null
-            return (
+            if (!entry) return []
+            return [
               <FileItemHighlight
                 key={entry.path}
                 tabId={tabId}
@@ -3149,7 +3153,7 @@ export function FileView({ tabId: tabIdProp }: FileViewProps = {} as FileViewPro
               </div>
                 )}
               </FileItemHighlight>
-            )
+            ]
           })}
         </div>
         {marquee && marquee.w + marquee.h > 0 && (

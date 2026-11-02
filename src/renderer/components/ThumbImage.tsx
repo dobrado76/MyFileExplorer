@@ -6,7 +6,7 @@ import {
   getThumbMemory,
   isThumbDecoded,
   markThumbDecoded,
-  setThumbMemory,
+  rememberThumb,
   thumbMemoryKey,
   thumbPathKey,
   type ThumbMemoryEntry
@@ -58,8 +58,10 @@ function preload(url: string): Promise<boolean> {
 }
 
 /**
- * Lazily requests a thumbnail when near the scroll viewport; falls back to a type icon.
- * Video strips animate only while visible; next frame is shown only after decode.
+ * Loads a thumbnail for a mounted cell. The icon grid only mounts the viewport
+ * plus a few rows of overscan, so mounting is the prefetch. Already-decoded
+ * thumbs stay on screen; leaving the intersection margin does not cancel them.
+ * Video strips animate only while actually visible.
  */
 export function ThumbImage({
   path,
@@ -153,23 +155,20 @@ export function ThumbImage({
     }
   }, [key, path, size])
 
-  // Resolve thumb URLs when near view (memory cache skips IPC).
-  // After a cover write the cache key changes — refetch even if the
-  // IntersectionObserver still says off-screen (busy overlay / virtualizer).
+  // Resolve thumb URLs for every mounted cell (the grid's overscan is the
+  // prefetch). A memory hit paints immediately and does not start IPC.
   useEffect(() => {
     const hit = getThumbMemory(key)
     if (hit) {
       prevKeyRef.current = key
-      setEntry(hit)
+      setEntry((prev) => (prev?.url === hit.url && prev?.frames === hit.frames ? prev : hit))
       setFailed(false)
-      setDisplaySrc(hit.url)
+      setDisplaySrc((prev) => (prev === hit.url ? prev : hit.url))
       return
     }
     const keyChanged = prevKeyRef.current !== key
     prevKeyRef.current = key
-    if (!nearView && !keyChanged) return
     if (opBusy && !keyChanged) return
-    // Still warming from a prior nearView pass — do not start a second slot.
     if (!keyChanged && abortRef.current && !abortRef.current.signal.aborted) return
 
     const ac = new AbortController()
@@ -177,16 +176,15 @@ export function ThumbImage({
     const reqId = ++reqIdRef.current
     const cacheKey = key
     setFailed(false)
-    void withThumbRequestSlot(() => api.thumbs.get({ path, size }), ac.signal).then((res) => {
+    void withThumbRequestSlot(() => api.thumbs.get({ path, size }), ac.signal).then(async (res) => {
       if (abortRef.current === ac) abortRef.current = null
       if (res === undefined) return
       if (res.ok && res.value.url) {
-        const next: ThumbMemoryEntry = {
+        const raw: ThumbMemoryEntry = {
           url: res.value.url,
           frames: res.value.frames && res.value.frames.length > 1 ? res.value.frames : undefined
         }
-        // Warm memory even if this tile went off-screen / remounted.
-        setThumbMemory(cacheKey, next)
+        const next = await rememberThumb(cacheKey, raw)
         if (reqId !== reqIdRef.current) return
         setEntry(next)
         setDisplaySrc(next.url)
@@ -194,10 +192,7 @@ export function ThumbImage({
         setFailed(true)
       }
     })
-    // No abort / stale flag here: nearView flicker must not cancel a warming
-    // request. Abort on key change / unmount is owned by the sibling effect;
-    // a newer request bumps reqIdRef so late results are ignored.
-  }, [key, path, size, nearView, opBusy])
+  }, [key, path, size, opBusy])
 
   // Animate strip frames while near view; keep current frame until the next is decoded.
   useEffect(() => {
