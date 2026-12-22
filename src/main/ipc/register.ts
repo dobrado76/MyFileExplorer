@@ -842,6 +842,7 @@ export function registerIpcHandlers(): void {
       networkHosts: getRememberedNetworkHosts(),
       remoteConnections: listRemoteConnectionsForExport(),
       scripts: await listScriptsForExport(),
+      indexRoots: listIndexRoots().map(({ path, kind }) => ({ path, kind })),
       appVersion: app.getVersion()
     })
     const opts = {

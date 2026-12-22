@@ -97,7 +97,9 @@ export const settingsExportDocumentSchema = z.object({
   /** When present (including `[]`), replace remote connection metadata on import (no passwords). */
   remoteConnections: z.array(remoteConnectionSchema).optional(),
   /** When present (including `[]`), replace the script library (source yes, no API keys). */
-  scripts: z.array(scriptExportBundleSchema).optional()
+  scripts: z.array(scriptExportBundleSchema).optional(),
+  /** Indexed filesystem roots are stored outside settings.json, so export them explicitly. */
+  indexRoots: z.array(z.object({ path: z.string(), kind: z.enum(['folder', 'volume']) }).passthrough()).optional()
 })
 
 export type SettingsExportDocument = {
@@ -109,6 +111,7 @@ export type SettingsExportDocument = {
   networkHosts: NetworkHost[]
   remoteConnections: RemoteConnection[]
   scripts: ScriptExportBundle[]
+  indexRoots?: Array<{ path: string; kind: 'folder' | 'volume' }>
 }
 
 export function buildSettingsExportDocument(input: {
@@ -116,6 +119,7 @@ export function buildSettingsExportDocument(input: {
   networkHosts: NetworkHost[]
   remoteConnections?: RemoteConnection[]
   scripts?: ScriptExportBundle[]
+  indexRoots?: Array<{ path: string; kind: 'folder' | 'volume' }>
   appVersion?: string
 }): SettingsExportDocument {
   return {
@@ -126,7 +130,8 @@ export function buildSettingsExportDocument(input: {
     settings: settingsForPortableExport(input.settings),
     networkHosts: input.networkHosts,
     remoteConnections: remoteConnectionsForPortableExport(input.remoteConnections ?? []),
-    scripts: input.scripts ?? []
+    scripts: input.scripts ?? [],
+    ...(input.indexRoots ? { indexRoots: input.indexRoots } : {})
   }
 }
 
