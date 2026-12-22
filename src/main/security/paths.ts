@@ -153,7 +153,7 @@ export function isStrictlyInside(child: string, parent: string): boolean {
 const MAX_ALLOWED_DIRS = 512
 
 function parentDirForAllowlist(filePath: string): string | null {
-  const dir = path.dirname(filePath)
+  const dir = parseUnc(filePath) ? path.win32.dirname(filePath) : path.dirname(filePath)
   return allowlistPathForm(dir) ?? stripTrailingSep(dir)
 }
 

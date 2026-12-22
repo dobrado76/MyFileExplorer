@@ -32,9 +32,11 @@ export function isRecycleStorePath(p: string): boolean {
 
 /** Map a `$R…` data file to its `$I…` metadata sibling. */
 export function recycleDataToMetaPath(recyclePath: string): string | null {
-  const base = path.win32.basename(recyclePath)
+  const posixPath = path.isAbsolute(recyclePath)
+  const pathApi = posixPath ? path : path.win32
+  const base = pathApi.basename(recyclePath)
   if (!/^\$R/i.test(base)) return null
-  return path.win32.join(path.win32.dirname(recyclePath), `$I${base.slice(2)}`)
+  return pathApi.join(pathApi.dirname(recyclePath), `$I${base.slice(2)}`)
 }
 
 /** Parse a Windows Recycle Bin `$I` metadata file (v1 or v2). */
