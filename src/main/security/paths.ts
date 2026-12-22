@@ -37,7 +37,7 @@ function normalizeUncAbsolute(input: string): string | null {
  * drive forms (`\\?\UNC\srv\share` → `\\srv\share`, `\\?\C:\x` → `C:\x`).
  */
 export function stripWinLongPathPrefix(input: string): string {
-  const p = input.replace(/\//g, '\\')
+  const p = input.startsWith('/') && !input.startsWith('//') ? input : input.replace(/\//g, '\\')
   if (/^\\\\\?\\UNC\\/i.test(p)) {
     // `\\?\UNC\server\share` → `\\server\share`
     return '\\\\' + p.slice('\\\\?\\UNC\\'.length)
@@ -53,6 +53,9 @@ export function stripWinLongPathPrefix(input: string): string {
  */
 export function stripTrailingSep(input: string): string {
   if (!input) return input
+  if (input.startsWith('/') && !input.startsWith('//')) {
+    return input.length > 1 ? input.replace(/\/+$/, '') : input
+  }
   const p = input.replace(/\//g, '\\')
   if (/^[a-zA-Z]:\\$/i.test(p)) return p
   if (p.startsWith('\\\\')) {
@@ -153,7 +156,9 @@ export function isStrictlyInside(child: string, parent: string): boolean {
 const MAX_ALLOWED_DIRS = 512
 
 function parentDirForAllowlist(filePath: string): string | null {
-  const dir = parseUnc(filePath) ? path.win32.dirname(filePath) : path.dirname(filePath)
+  const isWindowsPath = filePath.startsWith('\\\\') || /^[a-zA-Z]:[\\/]/.test(filePath)
+  if (!isWindowsPath) return path.dirname(filePath)
+  const dir = path.win32.dirname(filePath)
   return allowlistPathForm(dir) ?? stripTrailingSep(dir)
 }
 
@@ -205,13 +210,22 @@ export class ProtocolAllowlist {
     let resolved = false
     if (!parseUnc(n)) {
       try {
-        const real = allowlistPathForm(fs.realpathSync.native(n))
+        const nativeReal = fs.realpathSync.native(n)
+        const real = allowlistPathForm(nativeReal)
         if (real) {
           candidate = real
           resolved = true
+        } else if (fs.lstatSync(n).isSymbolicLink()) {
+          return false
         }
       } catch {
-        // lexical fallback
+        // Keep lexical fallback for ordinary files, but never approve a
+        // symlink whose target could not be resolved (including dangling links).
+        try {
+          if (fs.lstatSync(n).isSymbolicLink()) return false
+        } catch {
+          return false
+        }
       }
     }
 

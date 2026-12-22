@@ -1213,6 +1213,7 @@ async function readCopyEntries(source: string): Promise<Dirent[]> {
   } catch (e) {
     const code = nodeErrno(e)
     if (code !== 'ENOTDIR' && code !== 'EINVAL' && code !== 'ENOENT') throw e
+    if (process.platform !== 'win32') throw e
     if (source.startsWith('\\\\?\\') || source.startsWith('\\\\')) throw e
     return fsp.readdir(`\\\\?\\${source}`, { withFileTypes: true })
   }
